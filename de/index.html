@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex">
+  <title>Desk at Hand · Dein Mac auf dem iPhone</title>
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="de" href="./">
+  <meta name="theme-color" content="#06120e">
+  <link rel="icon" type="image/png" href="../icon.png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <style>
+    /* Desk at Hand, Dezember 2026: Aufbau wie die Datenschutzseite von Heart Relay, Farben aus dem App-Icon (dunkles Grün, Mint). */
+    :root {
+      --accent: #4de3a8;
+      --link: #8eeccb;
+      --bg: #06120e;
+      --text: #eef7f2;
+      --secondary: #a3b8ae;
+      --border: rgba(238, 247, 242, .14);
+      --card: #0e2a20;
+      --display: "DIN Condensed", "DINCondensed-Bold", "Bahnschrift SemiBold Condensed", "Bahnschrift Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+    html, body { overflow-x: clip; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--card) 0, var(--bg) 360px) no-repeat, var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-underline-offset: 3px; }
+    a:hover { color: var(--text); }
+    :focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 6px; }
+    .container { max-width: 720px; margin: 0 auto; padding: 32px 24px 96px; }
+    .lang-switch { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 48px; }
+    .lang-switch a {
+      font-size: 14px; font-weight: 600; color: var(--text); text-decoration: none;
+      border: 1px solid rgba(238, 247, 242, .3); border-radius: 999px; padding: 6px 14px;
+    }
+    .lang-switch a:hover { background: rgba(238, 247, 242, .1); }
+    .lang-switch a.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .app-header {
+      position: relative; display: flex; align-items: center; gap: 16px;
+      padding-bottom: 28px; margin-bottom: 24px;
+    }
+    .app-header::after {
+      content: ""; position: absolute; left: -50vw; right: -50vw; bottom: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(77, 227, 168, .6) 30%, rgba(77, 227, 168, .6) 70%, transparent);
+    }
+    .app-icon img { width: 64px; height: 64px; border-radius: 15px; display: block; }
+    .app-title h1 { font-family: var(--display); font-weight: 700; font-size: 44px; line-height: 1; padding-top: .08em; }
+    .app-title p { color: var(--secondary); font-size: 17px; margin-top: 2px; }
+    /* Icon bündig mit der Schrift: oben an der Oberkante der Grossbuchstaben des Titels, unten an der Grundlinie der Unterzeile.
+       Dafür wird der Leerraum der Zeilen abgeschnitten; Browser ohne text-box behalten die Anordnung darüber. */
+    @supports (text-box: trim-both cap alphabetic) {
+      .app-header { --mark: 66px; }
+      .app-title { height: var(--mark); display: flex; flex-direction: column; justify-content: space-between; }
+      .app-title h1 { padding-top: 0; text-box: trim-both cap alphabetic; }
+      .app-title p { margin: 0; text-box: trim-both cap alphabetic; }
+      .app-icon img { width: var(--mark); height: var(--mark); }
+    }
+    .meta { font-size: 14px; color: var(--secondary); margin-bottom: 32px; line-height: 1.6; }
+    h2 {
+      font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1.05;
+      margin: 48px 0 12px; padding-top: .08em;
+    }
+    h3 { font-size: 17px; font-weight: 600; margin: 28px 0 8px; }
+    h3 .tag { font-weight: 400; color: var(--link); }
+    p { margin-bottom: 14px; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; }
+    li { margin: 4px 0; }
+    li::marker { color: var(--secondary); }
+    code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
+    .card { background: var(--card); border-radius: 14px; padding: 16px 20px; margin: 12px 0; }
+    .card strong { display: block; margin-bottom: 2px; }
+    .footer {
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+      font-size: 14px; color: var(--secondary);
+    }
+    .footer strong { color: var(--text); }
+    .footer .copyright { margin-top: 10px; margin-bottom: 0; }
+    .lead { font-size: 19px; line-height: 1.5; }
+    .small { font-size: 14px; color: var(--secondary); }
+    .button {
+      display: inline-block; background: var(--accent); color: #04261b; font-weight: 600; font-size: 17px;
+      text-decoration: none; border-radius: 999px; padding: 12px 24px; margin: 6px 0;
+    }
+    .button:hover { background: #7cf0c4; color: #04261b; }
+    .steps li { margin: 10px 0; padding-left: 4px; }
+    @media (max-width: 520px) {
+      .app-title h1 { font-size: 38px; }
+      h2 { font-size: 27px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="lang-switch">
+    <a href="../" lang="en" hreflang="en">English</a>
+    <a href="./" class="active" lang="de" aria-current="page">Deutsch</a>
+  </div>
+
+  <div class="app-header">
+    <div class="app-icon" aria-hidden="true">
+      <img src="../icon.png" width="64" height="64" alt="">
+    </div>
+    <div class="app-title">
+      <h1>Desk at Hand</h1>
+      <p>Dein Mac auf dem iPhone</p>
+    </div>
+  </div>
+
+  <p class="lead">Den eigenen Mac vom iPhone oder iPad aus sehen und bedienen. Desk at Hand besteht aus zwei Teilen: der App auf dem iPhone und einer kleinen, kostenlosen App auf dem Mac.</p>
+
+  <h2>Die Mac-App laden</h2>
+  <p>Öffne diese Seite auf deinem Mac und lade Desk at Hand Host.</p>
+  <p><a class="button" href="../download/DeskAtHandHost.dmg" download>Desk at Hand Host laden</a></p>
+  <p class="small">Version 0.1.0 &middot; kostenlos &middot; macOS 14 oder neuer &middot; Apple Chips und Intel &middot; mit unserer Apple Developer ID signiert und von Apple beglaubigt</p>
+
+  <h2>Einrichten</h2>
+  <ol class="steps">
+    <li><strong>Installieren.</strong> Öffne den Download und zieh Desk at Hand Host in den Ordner «Programme».</li>
+    <li><strong>Öffnen und Zugriff erlauben.</strong> macOS fragt nach der Erlaubnis für die Bildschirmaufnahme und für die Bedienungshilfen. Desk at Hand Host braucht beides, um deinen Bildschirm zu zeigen und dein Tippen weiterzugeben.</li>
+    <li><strong>iPhone koppeln.</strong> Zeig in Desk at Hand Host den Kopplungscode und scanne ihn mit Desk at Hand auf dem iPhone.</li>
+  </ol>
+  <p>Desk at Hand Host nimmt nur iPhones an, die du selbst gekoppelt hast. Ein gekoppeltes iPhone kannst du dort jederzeit entfernen.</p>
+
+  <h2>Die iPhone-App</h2>
+  <p>Desk at Hand für iPhone, iPad und Apple Watch kommt in den App Store.</p>
+
+  <div class="footer">
+    <a href="privacy.html">Datenschutzerklärung</a> &middot; <a href="mailto:hello@tekneio.com">hello@tekneio.com</a>
+    <p class="copyright">&copy; 2026 TEKNEIO</p>
+  </div>
+
+</div><!-- /container -->
+</body>
+</html>
