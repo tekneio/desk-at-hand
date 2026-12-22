@@ -127,8 +127,19 @@
   <ol class="steps">
     <li><strong>Install.</strong> Open the download and drag Desk at Hand Host into your Applications folder.</li>
     <li><strong>Open it and allow access.</strong> macOS asks for permission to record the screen and for Accessibility. Desk at Hand Host needs both to show your screen and to pass on your taps and typing.</li>
-    <li><strong>Pair your iPhone.</strong> Show the pairing code in Desk at Hand Host and scan it with Desk at Hand on your iPhone.</li>
+    <li><strong>Pair your iPhone.</strong> Show the pairing code in Desk at Hand Host and scan it with Desk at Hand on your iPhone. At the first connection macOS asks whether Desk at Hand Host may access your screen directly: choose Allow.</li>
   </ol>
+  <div class="card">
+    <strong>On macOS 27.3 or later: expect a red warning</strong>
+    <p>macOS no longer asks for the second permission by itself. You add the app yourself:</p>
+    <ol>
+      <li>Open System Settings &gt; Privacy &amp; Security &gt; System &amp; App Protection Override. Not &ldquo;Accessibility&rdquo;: that list stays empty.</li>
+      <li>Click +, choose Desk at Hand Host in Applications.</li>
+      <li>Choose Override System Protections, then Allow System &amp; App Protection Override.</li>
+    </ol>
+    <p class="small">macOS shows a red warning there and lists what an app with this permission could reach, such as messages, mail and photos. It is the standard macOS warning for this permission. Desk at Hand Host uses the permission for one thing: to pass on the taps and typing of your paired iPhone.</p>
+  </div>
+
   <p>Desk at Hand Host only accepts iPhones you have paired yourself. You can remove a paired iPhone there at any time.</p>
 
   <h2>The iPhone app</h2>
