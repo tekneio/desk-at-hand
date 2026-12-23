@@ -146,6 +146,14 @@ home_en = page('en', 'Desk at Hand · Your Mac on your iPhone', 'Your Mac on you
 home_de = page('de', 'Desk at Hand · Dein Mac auf dem iPhone', 'Dein Mac auf dem iPhone', '../', './',
   '    <a href="../" lang="en" hreflang="en">English</a>\n    <a href="./" class="active" lang="de" aria-current="page">Deutsch</a>',
   (here / 'home-de.html').read_text(encoding='utf-8'))
+support_en = page('en', 'Support · Desk at Hand', 'Support', 'support.html', 'de/support.html',
+  '    <a href="support.html" class="active" lang="en" aria-current="page">English</a>\n    <a href="de/support.html" lang="de" hreflang="de">Deutsch</a>',
+  (here / 'support-en.html').read_text(encoding='utf-8'))
+support_de = page('de', 'Support · Desk at Hand', 'Support', '../support.html', 'support.html',
+  '    <a href="../support.html" lang="en" hreflang="en">English</a>\n    <a href="support.html" class="active" lang="de" aria-current="page">Deutsch</a>',
+  (here / 'support-de.html').read_text(encoding='utf-8'))
+(out / 'support.html').write_text(support_en, encoding='utf-8')
+(out / 'de' / 'support.html').write_text(support_de, encoding='utf-8')
 (out / 'index.html').write_text(home_en, encoding='utf-8')
 (out / 'de' / 'index.html').write_text(home_de, encoding='utf-8')
 (out / 'privacy.html').write_text(en, encoding='utf-8')
